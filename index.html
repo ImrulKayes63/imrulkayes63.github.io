@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>H M Imrul Kayes Emon · Portfolio</title>
-<meta name="description" content="H M Imrul Kayes Emon, a computer science student at North South University in Dhaka. Game development in Godot, Python and AI apps, and database design.">
+<meta name="description" content="H M Imrul Kayes Emon, founder of Fenraven Studio and a computer science student at North South University in Dhaka. Android games in Godot, Python and AI apps, and database design.">
 <meta name="theme-color" content="#0F1B18">
 <link rel="icon" href="https://github.com/ImrulKayes63.png?size=64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,16 +104,42 @@
             background:rgba(234,240,236,.06);border:1px solid var(--edge);color:#D3DDD7}
   .game .chips li{border-color:rgba(226,180,86,.25);background:rgba(226,180,86,.07);color:#EDE3CC}
 
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+  .pair{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+  .proj h3{font-size:1.7rem}
   .proj{border-radius:24px;padding:36px;border:1px solid var(--edge);background:var(--deep);display:flex;flex-direction:column}
   .proj .icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:24px;
         background:rgba(234,240,236,.05);border:1px solid var(--edge)}
   .proj .icon svg{width:24px;height:24px}
-  .proj h3{font-size:1.9rem;letter-spacing:-.02em}
+  .proj h3{letter-spacing:-.02em}
   .proj .what{font-family:Syne,sans-serif;font-weight:500;color:var(--sage);margin:8px 0 16px}
   .proj p{margin:0}
   .proj .chips{margin-top:22px}
   .proj .foot{margin-top:auto;padding-top:22px;font-size:1rem;color:var(--sage)}
+
+  /* game screenshots */
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;grid-column:1/-1;margin-top:-8px}
+  .shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid rgba(226,180,86,.22);display:block}
+  .gtitle{display:flex;align-items:center;gap:16px}
+  .gtitle img{width:64px;height:64px;border-radius:16px;flex:none}
+
+  /* second game: a shadow among lamps */
+  .dark{position:relative;margin-top:28px;border-radius:28px;overflow:hidden;border:1px solid #2F3133;
+        background:radial-gradient(50% 90% at 78% 0%, rgba(242,230,184,.16), transparent 62%),linear-gradient(170deg,#141516,#0B0B0C);
+        padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:center}
+  .dark h3{font-size:clamp(2.2rem,4.6vw,3.4rem);letter-spacing:-.03em;color:#F4F1E8}
+  .dark .sub{font-family:Syne,sans-serif;font-weight:600;color:#E9DDA6;margin:12px 0 20px;font-size:1.1rem}
+  .dark p{margin:0 0 14px;color:#D8D6CF}
+  .dark .status{color:#E9DDA6;border-color:rgba(233,221,166,.4)}
+  .dark .status i{background:#E9DDA6}
+  .dark .chips li{border-color:rgba(233,221,166,.22);background:rgba(233,221,166,.06);color:#E6E3D8}
+  .dark .shot img{width:100%;height:auto;border-radius:16px;border:1px solid #2F3133;display:block}
+  .dark .feats li{border-bottom-color:rgba(233,221,166,.14);color:#D8D6CF}
+  .dark .feats b{color:#F4F1E8}
+  .dark .feats{margin-top:26px}
+  .btn.dark-link{margin-top:24px;background:#E9DDA6;border-color:#E9DDA6;color:#141516}
+  .btn.dark-link:hover{background:#F6EDC4;border-color:#F6EDC4;color:#141516}
+  .proj .icon img{width:100%;height:100%;border-radius:12px}
+  .proj .icon.logo{padding:0;overflow:hidden;border:0}
 
   /* skills */
   .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
@@ -127,6 +153,8 @@
            border:1px solid var(--edge)}
   .contact h2{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.03em}
   .contact p{max-width:30em;margin:14px 0 0;color:var(--sage);font-size:1.15rem}
+  .contact .mail{color:var(--mist);user-select:all}
+  .contact .actions{display:flex;flex-wrap:wrap;gap:12px}
   footer{padding:40px 0 56px;color:var(--sage);font-size:.95rem}
 
   /* one entrance, on load */
@@ -138,11 +166,13 @@
     @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   }
 
+  @media (max-width:1080px){ .pair{grid-template-columns:1fr 1fr} }
   @media (max-width:880px){
     .hero-body{grid-template-columns:1fr;gap:40px;padding-top:8px}
     .portrait{order:-1;justify-self:start;width:min(260px,70vw)}
     .portrait .tag{left:auto;right:-24px}
-    .game,.pair{grid-template-columns:1fr}
+    .game,.pair,.dark{grid-template-columns:1fr}
+    .shots{grid-template-columns:1fr}
     .skills{grid-template-columns:1fr}
     section{padding:80px 0}
   }
@@ -170,9 +200,9 @@
 
   <div class="wrap hero-body">
     <div>
-      <p class="role">Computer science student and game developer</p>
+      <p class="role">Founder of Fenraven Studio · Computer science student</p>
       <h1 class="name">H M Imrul Kayes Emon</h1>
-      <p class="intro">I build games for Android in Godot, AI tools in Python, and web apps on well-designed databases. I study at North South University in Dhaka.</p>
+      <p class="intro">I run Fenraven Studio, where I make Android games in Godot. I also build AI tools in Python and web apps on well-designed databases, and I study at North South University in Dhaka.</p>
       <div class="links">
         <a class="btn primary" href="#work">View my work</a>
         <a class="btn" href="https://github.com/ImrulKayes63">
@@ -181,6 +211,7 @@
         </a>
       </div>
       <ul class="facts">
+        <li><b>Fenraven Studio</b>Founder, two games in development</li>
         <li><b>North South University</b>Computer Science and Engineering</li>
         <li><b>Based in Dhaka</b>Bangladesh, GMT+6</li>
       </ul>
@@ -197,28 +228,66 @@
     <div class="wrap">
       <div class="head">
         <h2>Selected work</h2>
-        <p>A game I am building for Google Play, and two team projects from my courses at NSU.</p>
+        <p>Two games from my studio, the studio itself, and team projects from my courses at NSU.</p>
       </div>
 
       <article class="game">
         <div>
           <span class="status"><i></i>In closed testing on Google Play</span>
-          <h3>Ashen Dynasty</h3>
+          <div class="gtitle"><img src="assets/ashen-icon.webp" alt="" width="64" height="64"><h3>Ashen Dynasty</h3></div>
           <p class="sub">Dragons &amp; Heirs, a strategy game for Android by Fenraven Studio</p>
-          <p>Build an estate, hatch dragons from eggs, and rule a barony through the generations of your house until it becomes an empire across six realms.</p>
+          <p>Your father is dead, and his estate, his enemies and his last dragon egg are now yours. Hatch it, raise a house that outlives you, and rise from landholder to Sovereign of the World across six realms and eighty seats of power.</p>
+          <p>I designed, wrote and built the whole game, from the simulation and battles to the Play Store release, which has passed its 12-tester closed test.</p>
           <ul class="chips" aria-label="Built with">
-            <li>Godot 4.7</li><li>GDScript</li><li>Android</li><li>Play Billing</li><li>AdMob</li>
+            <li>Godot 4.7</li><li>GDScript</li><li>Android</li><li>Play Billing</li><li>Play Games</li><li>AdMob</li>
           </ul>
           <a class="btn game-link" href="https://fenraven.github.io/#ashen-dynasty">Visit the game on Fenraven Studio</a>
         </div>
         <ul class="feats" aria-label="What is in the game">
-          <li><b>Dragons you raise</b>From egg to elder, with a first-person saddle view in flight.</li>
-          <li><b>A family that lasts</b>Heirs, marriages, rival houses and a court to manage.</li>
-          <li><b>War and story</b>Lane battles with troop types for every people, and a story mode in three acts.</li>
+          <li><b>Seven dragons and a phoenix</b>Raised from egg to elder, each with its own aura and breath, and flown in first person.</li>
+          <li><b>A dynasty that lasts</b>Heirs, marriages, a scheming court, and a rival house racing you to the crown.</li>
+          <li><b>War with a plan</b>Three-lane battles with troop types for every people, allies who send their banners when you are attacked, and dragons you can lend to your vassals.</li>
+          <li><b>A story in three acts</b>A story mode with cutscenes that follows your climb from Baron to Emperor.</li>
         </ul>
+        <div class="shots">
+          <img src="assets/ashen-dragon.webp" alt="Ashen Dynasty's world map, with the player's red dragon flying over the realm" width="1280" height="720" loading="lazy">
+          <img src="assets/ashen-battle.webp" alt="A won lane battle, with the player's dragon over the army and a VICTORY banner" width="1280" height="720" loading="lazy">
+        </div>
+      </article>
+
+      <article class="dark">
+        <div>
+          <span class="status"><i></i>In development · first hour free to try</span>
+          <div class="gtitle"><img src="assets/darkness-icon.webp" alt="" width="64" height="64"><h3>The Darkness Has a Job</h3></div>
+          <p class="sub">A side-on stealth puzzle game for Android, in the spirit of Limbo</p>
+          <p>The building never turns its lights off, and you are the shadow that has to get out anyway. Drag lamps along their rails, push crates into the beams, pull levers and slip past patrolling robots. The light is the danger.</p>
+          <ul class="chips" aria-label="Built with">
+            <li>Godot 4</li><li>GDScript</li><li>Android</li><li>Play Games saves</li><li>Real-time light and shadow</li>
+          </ul>
+          <a class="btn dark-link" href="https://fenraven.github.io/#darkness">See the game on Fenraven Studio</a>
+        </div>
+        <div>
+          <div class="shot"><img src="assets/darkness-office.webp" alt="A small shadow creature with glowing eyes hiding in a dark office, a lamp's beam on the far wall" width="1280" height="600" loading="lazy"></div>
+          <ul class="feats" aria-label="What is in the game">
+            <li><b>150 levels in 15 chapters</b>From empty offices to a flooded basement, a jungle greenhouse, an underwater floor and the rooftop.</li>
+            <li><b>Fourteen shadows to unlock</b>Earned with stars, level completions and hidden candles.</li>
+            <li><b>A daily challenge</b>One level against the clock, with streaks and daily gifts. Fully offline, with no ads.</li>
+          </ul>
+        </div>
       </article>
 
       <div class="pair">
+        <article class="proj">
+          <div class="icon logo"><img src="assets/fenraven-emblem.webp" alt="" width="48" height="48"></div>
+          <h3>Fenraven Studio</h3>
+          <p class="what">My independent game studio</p>
+          <p>I founded the studio in 2026 and run everything: the Google Play developer account, store listings, privacy policies and the studio website, where the games' own dragon and shadow animations play in the browser.</p>
+          <ul class="chips" aria-label="Built with">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas</li><li>GitHub Pages</li><li>Google Analytics</li>
+          </ul>
+          <p class="foot"><a href="https://fenraven.github.io">Visit fenraven.github.io</a></p>
+        </article>
+
         <article class="proj">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#5CB8AE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg></div>
           <h3>RAG Study Helper</h3>
@@ -251,7 +320,7 @@
         <div class="skill" style="--c:var(--gold)">
           <h3>Game development</h3>
           <p>Building and shipping Android games, from gameplay to in-app purchases.</p>
-          <ul class="chips"><li>Godot 4</li><li>GDScript</li><li>Android</li><li>AdMob</li><li>Play Games</li></ul>
+          <ul class="chips"><li>Godot 4</li><li>GDScript</li><li>Android</li><li>Play Console</li><li>Play Billing</li><li>AdMob</li><li>Play Games</li></ul>
         </div>
         <div class="skill" style="--c:var(--thread)">
           <h3>Python and AI</h3>
@@ -261,7 +330,7 @@
         <div class="skill" style="--c:#B7C3FF">
           <h3>Databases and the web</h3>
           <p>Designing schemas that keep data correct, and the pages built on them.</p>
-          <ul class="chips"><li>MySQL</li><li>SQL</li><li>Normalization</li><li>HTML and CSS</li><li>Git</li></ul>
+          <ul class="chips"><li>MySQL</li><li>SQL</li><li>Normalization</li><li>HTML and CSS</li><li>JavaScript</li><li>GitHub Pages</li><li>Git</li></ul>
         </div>
       </div>
     </div>
@@ -272,9 +341,12 @@
       <div class="contact">
         <div>
           <h2>Let's work together</h2>
-          <p>Working on a team project, a game, or something that needs a database? I am happy to talk.</p>
+          <p>Working on a team project, a game, or something that needs a database? I am happy to talk. For anything about my games, write to <span class="mail">fenravenstudio@gmail.com</span>.</p>
         </div>
-        <a class="btn primary" href="https://github.com/ImrulKayes63">Find me on GitHub</a>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/ImrulKayes63">Find me on GitHub</a>
+          <a class="btn" href="https://fenraven.github.io">Fenraven Studio</a>
+        </div>
       </div>
     </div>
   </section>
