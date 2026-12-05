@@ -93,6 +93,10 @@
   .status i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
   .btn.game-link{margin-top:28px;background:var(--gold);border-color:var(--gold);color:#1B140A}
   .btn.game-link:hover{background:#F0C873;border-color:#F0C873;color:#1B140A}
+  .game-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .game-links .btn.game-link{margin-top:0}
+  .btn.game-link.alt{background:transparent;color:var(--gold)}
+  .btn.game-link.alt:hover{background:rgba(226,180,86,.12);color:#F0C873}
   .feats{list-style:none;margin:0;padding:0;display:grid;align-content:center}
   .feats li{padding:20px 0;border-bottom:1px solid rgba(226,180,86,.18);color:#E1DCCD}
   .feats li:first-child{padding-top:0}
@@ -218,7 +222,7 @@
     </div>
     <div class="portrait">
       <img src="https://github.com/ImrulKayes63.png?size=720" alt="Portrait of Emon outdoors in a grey panjabi" width="360" height="450">
-      <div class="tag"><b>Ashen Dynasty</b>in closed testing</div>
+      <div class="tag"><b>Ashen Dynasty</b>out now on Google Play</div>
     </div>
   </div>
 </header>
@@ -233,15 +237,18 @@
 
       <article class="game">
         <div>
-          <span class="status"><i></i>In closed testing on Google Play</span>
+          <span class="status"><i></i>Out now on Google Play</span>
           <div class="gtitle"><img src="assets/ashen-icon.webp" alt="" width="64" height="64"><h3>Ashen Dynasty</h3></div>
           <p class="sub">Dragons &amp; Heirs, a strategy game for Android by Fenraven Studio</p>
           <p>Your father is dead, and his estate, his enemies and his last dragon egg are now yours. Hatch it, raise a house that outlives you, and rise from landholder to Sovereign of the World across six realms and eighty seats of power.</p>
-          <p>I designed, wrote and built the whole game, from the simulation and battles to the Play Store release, which has passed its 12-tester closed test.</p>
+          <p>I designed, wrote and built the whole game, from the simulation and battles to the Play Store release. It is now live on Google Play.</p>
           <ul class="chips" aria-label="Built with">
             <li>Godot 4.7</li><li>GDScript</li><li>Android</li><li>Play Billing</li><li>Play Games</li><li>AdMob</li>
           </ul>
-          <a class="btn game-link" href="https://fenraven.github.io/games/ashen-dynasty/">Visit the game on Fenraven Studio</a>
+          <div class="game-links">
+            <a class="btn game-link" href="https://play.google.com/store/apps/details?id=com.ashendynasty.game" target="_blank" rel="noopener">Get it on Google Play</a>
+            <a class="btn game-link alt" href="https://fenraven.github.io/games/ashen-dynasty/">Visit the game on Fenraven Studio</a>
+          </div>
         </div>
         <ul class="feats" aria-label="What is in the game">
           <li><b>Seven dragons and a phoenix</b>Raised from egg to elder, each with its own aura and breath, and flown in first person.</li>
@@ -250,8 +257,8 @@
           <li><b>A story in three acts</b>A story mode with cutscenes that follows your climb from Baron to Emperor.</li>
         </ul>
         <div class="shots">
-          <img src="assets/ashen-dragon.webp" alt="Ashen Dynasty's world map, with the player's red dragon flying over the realm" width="1280" height="720" loading="lazy">
-          <img src="assets/ashen-battle.webp" alt="A won lane battle, with the player's dragon over the army and a VICTORY banner" width="1280" height="720" loading="lazy">
+          <img src="assets/ashen-fly.webp" alt="Flying an elder dragon in first person in Ashen Dynasty, breathing fire over the realm" width="1280" height="720" loading="lazy">
+          <img src="assets/ashen-war.webp" alt="A dragon breathing fire on the enemy host in one of Ashen Dynasty's three-lane wars" width="1280" height="720" loading="lazy">
         </div>
       </article>
 
