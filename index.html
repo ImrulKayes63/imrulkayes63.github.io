@@ -3,10 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>H M Imrul Kayes Emon · Portfolio</title>
+<title>H M Imrul Kayes Emon, game developer in Dhaka</title>
 <meta name="description" content="H M Imrul Kayes Emon, founder of Fenraven Studio and a computer science student at North South University in Dhaka. Android games in Godot, Python and AI apps, and database design.">
 <meta name="theme-color" content="#0F1B18">
-<link rel="icon" href="https://github.com/ImrulKayes63.png?size=64">
+<link rel="canonical" href="https://imrulkayes63.github.io/">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="H M Imrul Kayes Emon, game developer in Dhaka">
+<meta property="og:description" content="Founder of Fenraven Studio. Android games in Godot, Python and AI apps, and database design.">
+<meta property="og:url" content="https://imrulkayes63.github.io/">
+<meta property="og:image" content="https://imrulkayes63.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"H M Imrul Kayes Emon","alternateName":"Imrul Kayes Emon","url":"https://imrulkayes63.github.io/","image":"https://imrulkayes63.github.io/assets/portrait.jpg","jobTitle":"Founder of Fenraven Studio","worksFor":{"@type":"Organization","name":"Fenraven Studio","url":"https://fenraven.github.io/"},"affiliation":{"@type":"CollegeOrUniversity","name":"North South University"},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"sameAs":["https://github.com/ImrulKayes63"]}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -22,6 +35,8 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  .skip{position:absolute;left:20px;top:-60px;z-index:9;background:var(--gold);color:#1B140A;padding:10px 16px;border-radius:0 0 10px 10px;font-family:Syne,sans-serif;font-weight:600}
+  .skip:focus{top:0}
   body{margin:0;background:var(--night);color:var(--mist);
        font:400 1.125rem/1.65 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:var(--thread);text-underline-offset:.18em;text-decoration-thickness:1px}
@@ -31,14 +46,14 @@
   h1,h2,h3{font-family:Syne,system-ui,sans-serif;margin:0;line-height:1.05}
 
   /* ---------------- hero ---------------- */
-  .hero{position:relative;min-height:92svh;display:flex;flex-direction:column;overflow:hidden;
+  .hero{position:relative;min-height:min(92svh,860px);display:flex;flex-direction:column;overflow:hidden;
         background:
           radial-gradient(55% 60% at 80% 40%, rgba(226,180,86,.13), transparent 70%),
           radial-gradient(45% 55% at 5% 95%, rgba(92,184,174,.12), transparent 70%),
           var(--night);
         border-bottom:1px solid var(--edge)}
   .hero > .wrap{width:100%}
-  #embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .top{display:flex;justify-content:space-between;align-items:center;padding:28px 0;
        font-family:Syne,sans-serif;font-weight:600;font-size:.95rem;position:relative;z-index:2}
   .handle{color:var(--mist);text-decoration:none}
@@ -46,8 +61,9 @@
   .top nav a{color:var(--sage);text-decoration:none}
   .top nav a:hover{color:var(--mist)}
 
-  .hero-body{flex:1;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:56px;
-             position:relative;z-index:2;padding:24px 28px 80px}
+  .hero-body{flex:1;display:grid;grid-template-columns:1.25fr .75fr;grid-template-areas:"text portrait" "facts portrait";
+             align-content:center;align-items:center;column-gap:56px;position:relative;z-index:2;padding:24px 28px 72px}
+  .hero-text{grid-area:text}
   .role{font-family:Syne,sans-serif;font-weight:600;color:var(--gold);font-size:1.05rem;margin:0 0 18px}
   .name{font-weight:800;font-size:clamp(2.7rem,5.4vw,4.3rem);letter-spacing:-.035em;line-height:.98;color:#fff}
   .intro{max-width:32em;font-size:1.3rem;line-height:1.55;margin:26px 0 0;color:#D3DDD7}
@@ -59,22 +75,24 @@
   .btn.primary{background:var(--mist);border-color:var(--mist);color:var(--night)}
   .btn.primary:hover{background:#fff;color:var(--night)}
   .btn svg{width:18px;height:18px}
-  .facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:46px 0 0;padding:24px 0 0;border-top:1px solid var(--edge);list-style:none}
+  .facts{grid-area:facts;display:flex;flex-wrap:wrap;gap:12px 36px;margin:42px 0 0;padding:24px 0 0;border-top:1px solid var(--edge);list-style:none}
   .facts li{color:var(--sage);font-size:1rem}
+  .facts a{color:inherit;text-decoration:none}
+  .facts a:hover b{color:var(--gold)}
   .facts b{display:block;color:var(--mist);font-family:Syne,sans-serif;font-size:1.05rem}
 
-  .portrait{justify-self:end;position:relative;width:min(360px,80vw);aspect-ratio:4/5}
-  .portrait::before{content:"";position:absolute;inset:-60px;z-index:-1;
+  .portrait{grid-area:portrait;justify-self:end;position:relative;width:320px;aspect-ratio:4/5}
+  .portrait::before{content:"";position:absolute;inset:-60px;z-index:-1;pointer-events:none;
        background:radial-gradient(circle,rgba(226,180,86,.18),transparent 62%)}
   .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:24px;
        border:1px solid var(--edge);box-shadow:0 30px 60px rgba(0,0,0,.45)}
   .portrait .tag{position:absolute;left:-28px;bottom:28px;background:var(--deep);border:1px solid var(--edge);
-       border-radius:14px;padding:12px 16px;font-family:Syne,sans-serif;font-size:.9rem;line-height:1.35;
+       border-radius:14px;padding:12px 16px;font-family:Syne,sans-serif;font-size:.9rem;line-height:1.35;color:var(--mist);text-decoration:none;
        box-shadow:0 18px 36px rgba(0,0,0,.4)}
   .portrait .tag b{display:block;color:var(--gold)}
 
   /* ---------------- sections ---------------- */
-  section{padding:110px 0}
+  section{padding:100px 0}
   .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
   .head h2{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.03em}
   .head p{margin:0;color:var(--sage);max-width:28em}
@@ -91,65 +109,78 @@
   .status{display:inline-flex;align-items:center;gap:8px;font-family:Syne,sans-serif;font-size:.88rem;font-weight:600;
           color:var(--gold);border:1px solid rgba(226,180,86,.45);border-radius:999px;padding:5px 13px;margin-bottom:22px}
   .status i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
-  .btn.game-link{margin-top:28px;background:var(--gold);border-color:var(--gold);color:#1B140A}
+  .btn.game-link{background:var(--gold);border-color:var(--gold);color:#1B140A}
   .btn.game-link:hover{background:#F0C873;border-color:#F0C873;color:#1B140A}
-  .game-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .game-links .btn.game-link{margin-top:0}
   .btn.game-link.alt{background:transparent;color:var(--gold)}
   .btn.game-link.alt:hover{background:rgba(226,180,86,.12);color:#F0C873}
   .feats{list-style:none;margin:0;padding:0;display:grid;align-content:center}
-  .feats li{padding:20px 0;border-bottom:1px solid rgba(226,180,86,.18);color:#E1DCCD}
+  .feats li{padding:16px 0;border-bottom:1px solid rgba(226,180,86,.18);color:#E1DCCD}
   .feats li:first-child{padding-top:0}
   .feats li:last-child{border-bottom:0;padding-bottom:0}
   .feats b{display:block;font-family:Syne,sans-serif;color:#FFF8EA;font-size:1.08rem;margin-bottom:2px}
 
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
-  .chips li{font-family:Syne,sans-serif;font-size:.84rem;font-weight:600;padding:5px 12px;border-radius:8px;
-            background:rgba(234,240,236,.06);border:1px solid var(--edge);color:#D3DDD7}
-  .game .chips li{border-color:rgba(226,180,86,.25);background:rgba(226,180,86,.07);color:#EDE3CC}
+  .with{font-size:1rem;color:var(--sage)}
+  .game .with{color:#B9AE92}
+  .dark .with{color:#A5A296}
+  .with b{font-family:Syne,sans-serif;font-weight:600;font-size:.92rem;color:var(--mist);margin-right:6px}
+  .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px}
 
-  .pair{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
-  .proj h3{font-size:1.7rem}
-  .proj{border-radius:24px;padding:36px;border:1px solid var(--edge);background:var(--deep);display:flex;flex-direction:column}
-  .proj .icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:24px;
+  /* the gift shop: one wide panel */
+  .gift{margin-top:28px;border-radius:28px;overflow:hidden;border:1px solid #4A2A66;background:#1E0F33;display:grid;grid-template-columns:1fr 1.1fr;align-items:stretch}
+  .gift img{width:100%;height:100%;object-fit:cover;display:block;min-height:280px}
+  .gift .in{padding:clamp(28px,5vw,56px);align-self:center}
+  .gift h3{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.03em;color:#FFF3DC}
+  .gift .sub{font-family:Syne,sans-serif;font-weight:600;color:#FFC93C;margin:12px 0 18px;font-size:1.1rem}
+  .gift p{margin:0 0 14px;color:#E6DAF2}
+  .gift .with{color:#B9A6CF}
+  .btn.gift-link{background:#FFC93C;border-color:#FFC93C;color:#1E0F33}
+  .btn.gift-link:hover{background:#FFD968;border-color:#FFD968;color:#1E0F33}
+
+  .pair{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;margin-top:64px}
+  .proj{border-top:1px solid var(--edge);padding:32px 0 0;display:flex;flex-direction:column}
+  .proj .icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:20px;
         background:rgba(234,240,236,.05);border:1px solid var(--edge)}
   .proj .icon svg{width:24px;height:24px}
-  .proj h3{letter-spacing:-.02em}
-  .proj .what{font-family:Syne,sans-serif;font-weight:500;color:var(--sage);margin:8px 0 16px}
+  .proj h3{font-size:1.6rem;letter-spacing:-.02em}
+  .proj .what{font-family:Syne,sans-serif;font-weight:500;color:var(--sage);margin:8px 0 14px}
   .proj p{margin:0}
-  .proj .chips{margin-top:22px}
-  .proj .foot{margin-top:auto;padding-top:22px;font-size:1rem;color:var(--sage)}
+  .proj .with{margin-top:14px}
+  .proj .go{margin-top:auto;padding-top:20px}
 
-  /* game screenshots */
-  .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;grid-column:1/-1;margin-top:-8px}
-  .shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid rgba(226,180,86,.22);display:block}
+  /* game art leads each panel */
+  .shots{display:grid;grid-template-columns:1.62fr 1fr;gap:14px;grid-column:1/-1}
+  .shots img{width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid rgba(226,180,86,.22);display:block;aspect-ratio:16/9}
+  .shots img+img{aspect-ratio:auto}
   .gtitle{display:flex;align-items:center;gap:16px}
   .gtitle img{width:64px;height:64px;border-radius:16px;flex:none}
 
   /* second game: a shadow among lamps */
   .dark{position:relative;margin-top:28px;border-radius:28px;overflow:hidden;border:1px solid #2F3133;
         background:radial-gradient(50% 90% at 78% 0%, rgba(242,230,184,.16), transparent 62%),linear-gradient(170deg,#141516,#0B0B0C);
-        padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:center}
+        padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:1.08fr 1fr;gap:52px;align-items:center}
   .dark h3{font-size:clamp(2.2rem,4.6vw,3.4rem);letter-spacing:-.03em;color:#F4F1E8}
   .dark .sub{font-family:Syne,sans-serif;font-weight:600;color:#E9DDA6;margin:12px 0 20px;font-size:1.1rem}
   .dark p{margin:0 0 14px;color:#D8D6CF}
   .dark .status{color:#E9DDA6;border-color:rgba(233,221,166,.4)}
   .dark .status i{background:#E9DDA6}
-  .dark .chips li{border-color:rgba(233,221,166,.22);background:rgba(233,221,166,.06);color:#E6E3D8}
-  .dark .shot img{width:100%;height:auto;border-radius:16px;border:1px solid #2F3133;display:block}
+  .dark .shot img{width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:62% 50%;border-radius:16px;border:1px solid #2F3133;display:block}
   .dark .feats li{border-bottom-color:rgba(233,221,166,.14);color:#D8D6CF}
   .dark .feats b{color:#F4F1E8}
   .dark .feats{margin-top:26px}
-  .btn.dark-link{margin-top:24px;background:#E9DDA6;border-color:#E9DDA6;color:#141516}
+  .btn.dark-link{background:#E9DDA6;border-color:#E9DDA6;color:#141516}
   .btn.dark-link:hover{background:#F6EDC4;border-color:#F6EDC4;color:#141516}
+  .btn.dark-link.alt{background:transparent;border-color:rgba(233,221,166,.5);color:#E9DDA6}
+  .btn.dark-link.alt:hover{background:rgba(233,221,166,.1);color:#F6EDC4}
   .proj .icon img{width:100%;height:100%;border-radius:12px}
   .proj .icon.logo{padding:0;overflow:hidden;border:0}
 
-  /* skills */
-  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-  .skill{border-top:2px solid var(--c);padding-top:24px}
-  .skill h3{font-size:1.35rem;margin-bottom:10px}
-  .skill p{margin:0;color:var(--sage)}
+  /* skills: one row per field */
+  .skills{margin:0}
+  .skills > div{display:grid;grid-template-columns:19rem 1fr;gap:8px 44px;padding:26px 0;border-top:1px solid var(--edge)}
+  .skills > div:last-child{border-bottom:1px solid var(--edge)}
+  .skills dt{font-family:Syne,sans-serif;font-weight:700;font-size:1.3rem;line-height:1.3}
+  .skills dd{margin:0;color:var(--sage)}
+  .skills dd b{display:block;font-weight:400;color:var(--mist);font-size:1.2rem;margin-bottom:2px}
 
   /* contact */
   .contact{border-radius:28px;padding:clamp(36px,6vw,72px);display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;
@@ -157,40 +188,63 @@
            border:1px solid var(--edge)}
   .contact h2{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.03em}
   .contact p{max-width:30em;margin:14px 0 0;color:var(--sage);font-size:1.15rem}
-  .contact .mail{color:var(--mist);user-select:all}
+  .contact p a{color:var(--mist)}
   .contact .actions{display:flex;flex-wrap:wrap;gap:12px}
-  footer{padding:40px 0 56px;color:var(--sage);font-size:.95rem}
+  footer{padding:32px 0 48px;color:var(--sage);font-size:.95rem}
 
   /* one entrance, on load */
   @media (prefers-reduced-motion:no-preference){
-    .role,.name,.intro,.links,.facts{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-    .name{animation-delay:.06s}.intro{animation-delay:.14s}.links{animation-delay:.22s}.facts{animation-delay:.3s}
+    .role,.name,.intro,.links{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+    .name{animation-delay:.06s}.intro{animation-delay:.14s}.links{animation-delay:.22s}
     .portrait{animation:fade 1.1s .15s both}
     @keyframes rise{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
     @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   }
 
-  @media (max-width:1080px){ .pair{grid-template-columns:1fr 1fr} }
   @media (max-width:880px){
-    .hero-body{grid-template-columns:1fr;gap:40px;padding-top:8px}
-    .portrait{order:-1;justify-self:start;width:min(260px,70vw)}
-    .portrait .tag{left:auto;right:-24px}
-    .game,.pair,.dark{grid-template-columns:1fr}
-    .shots{grid-template-columns:1fr}
-    .skills{grid-template-columns:1fr}
-    section{padding:80px 0}
+    /* photo and facts side by side, then the name: the first screen says who, what and where to go */
+    .hero{min-height:0}
+    .hero-body{grid-template-columns:minmax(0,150px) 1fr;grid-template-areas:"portrait facts" "text text";gap:26px 20px;padding-top:4px;padding-bottom:132px}
+    .portrait{width:100%;justify-self:start}
+    .portrait img{border-radius:18px}
+    .portrait .tag,.role{display:none}
+    .facts{flex-direction:column;gap:10px;margin:0;padding:0;border:0}
+    .facts li{font-size:.95rem;line-height:1.35}
+    .facts b{font-size:1rem}
+    .intro{margin-top:20px;font-size:1.2rem}
+    .links{margin-top:28px}
+    .game,.dark,.gift,.pair{grid-template-columns:1fr}
+    .game,.dark{gap:30px}
+    .dark .shot img{aspect-ratio:1280/600}
+    .pair{gap:44px;margin-top:52px}
+    .gift img{height:auto;min-height:0}
+    .skills > div{grid-template-columns:1fr;padding:22px 0}
+    section{padding:72px 0}
   }
   @media (max-width:520px){
     .wrap,.hero-body{padding-left:20px;padding-right:20px}
-    .top nav a:not(:last-child){display:none}
-    .portrait .tag{display:none}
+    .top{padding:14px 0 18px}
+    .hero-body{grid-template-columns:132px 1fr}
+    .facts li:last-child{display:none}
+    .top nav{gap:20px}
+    .top nav a{padding:8px 0}
+    .links{gap:10px}
+    .links .btn{padding:13px 15px;font-size:.94rem}
+    .go .btn{padding:13px 20px}
+    .game,.dark{padding:0 22px 30px;border-radius:22px}
+    .gift{border-radius:22px}
+    .shots,.dark .shot{margin:0 -22px;grid-template-columns:1fr}
+    .shots img,.dark .shot img{border-radius:0;border-width:0 0 1px}
+    .shots img+img{display:none}
+    .contact{border-radius:22px;padding:30px 24px}
   }
 </style>
 </head>
 <body>
 
+<a class="skip" href="#work">Skip to my work</a>
 <header class="hero">
-  <canvas id="embers" aria-hidden="true"></canvas>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="top">
       <a class="handle" href="https://github.com/ImrulKayes63">ImrulKayes63</a>
@@ -203,8 +257,8 @@
   </div>
 
   <div class="wrap hero-body">
-    <div>
-      <p class="role">Founder of Fenraven Studio · Computer science student</p>
+    <div class="hero-text">
+      <p class="role">Game developer and computer science student</p>
       <h1 class="name">H M Imrul Kayes Emon</h1>
       <p class="intro">I run Fenraven Studio, where I make Android games in Godot. I also build AI tools in Python and web apps on well-designed databases, and I study at North South University in Dhaka.</p>
       <div class="links">
@@ -214,15 +268,15 @@
           GitHub profile
         </a>
       </div>
-      <ul class="facts">
-        <li><b>Fenraven Studio</b>Founder, two games in development</li>
-        <li><b>North South University</b>Computer Science and Engineering</li>
-        <li><b>Based in Dhaka</b>Bangladesh, GMT+6</li>
-      </ul>
     </div>
+    <ul class="facts">
+      <li><a href="https://fenraven.github.io/"><b>Fenraven Studio</b>Founder. One game out, one in testing</a></li>
+      <li><b>North South University</b>Computer Science and Engineering</li>
+      <li><b>Based in Dhaka</b>Bangladesh, GMT+6</li>
+    </ul>
     <div class="portrait">
-      <img src="https://github.com/ImrulKayes63.png?size=720" alt="Portrait of Emon outdoors in a grey panjabi" width="360" height="450">
-      <div class="tag"><b>Ashen Dynasty</b>out now on Google Play</div>
+      <img src="assets/portrait.jpg" alt="Portrait of Emon outdoors in a grey panjabi" width="360" height="360" fetchpriority="high">
+      <a class="tag" href="#ashen"><b>Ashen Dynasty</b>out now on Google Play</a>
     </div>
   </div>
 </header>
@@ -232,92 +286,88 @@
     <div class="wrap">
       <div class="head">
         <h2>Selected work</h2>
-        <p>Two games from my studio, the studio itself, and team projects from my courses at NSU.</p>
+        <p>Two games, an online gift shop, my studio, and two team projects from my courses at NSU.</p>
       </div>
 
-      <article class="game">
+      <article class="game" id="ashen">
+        <div class="shots">
+          <img src="assets/ashen-fly.webp" alt="Flying an elder dragon in first person in Ashen Dynasty, breathing fire over the realm" width="1280" height="720" loading="lazy">
+          <img src="assets/ashen-war.webp" alt="A dragon breathing fire on the enemy host in one of Ashen Dynasty's three-lane wars" width="1280" height="720" loading="lazy">
+        </div>
         <div>
           <span class="status"><i></i>Out now on Google Play</span>
           <div class="gtitle"><img src="assets/ashen-icon.webp" alt="" width="64" height="64"><h3>Ashen Dynasty</h3></div>
-          <p class="sub">Dragons &amp; Heirs, a strategy game for Android by Fenraven Studio</p>
-          <p>Your father is dead, and his estate, his enemies and his last dragon egg are now yours. Hatch it, raise a house that outlives you, and rise from landholder to Sovereign of the World across six realms and eighty seats of power.</p>
-          <p>I designed, wrote and built the whole game, from the simulation and battles to the Play Store release. It is now live on Google Play.</p>
-          <ul class="chips" aria-label="Built with">
-            <li>Godot 4.7</li><li>GDScript</li><li>Android</li><li>Play Billing</li><li>Play Games</li><li>AdMob</li>
-          </ul>
-          <div class="game-links">
+          <p class="sub">Dragons &amp; Heirs, a strategy game for Android</p>
+          <p>I designed, wrote and built the whole game, from the simulation and battles to the Play Store release.</p>
+          <p>Your father is dead, and his estate, his enemies and his last dragon egg are now yours. Hatch it, raise a house that outlives you, and rise from landholder to Sovereign of the World.</p>
+          <p class="with"><b>Built with</b>Godot 4.7, GDScript, Play Billing, Play Games, AdMob</p>
+          <div class="go">
             <a class="btn game-link" href="https://play.google.com/store/apps/details?id=com.ashendynasty.game" target="_blank" rel="noopener">Get it on Google Play</a>
-            <a class="btn game-link alt" href="https://fenraven.github.io/games/ashen-dynasty/">Visit the game on Fenraven Studio</a>
+            <a class="btn game-link alt" href="https://youtu.be/lsL4-aZmT_c" target="_blank" rel="noopener">Watch the trailer</a>
+            <a style="color:var(--gold)" href="https://fenraven.github.io/games/ashen-dynasty/">More about the game</a>
           </div>
         </div>
         <ul class="feats" aria-label="What is in the game">
           <li><b>Seven dragons and a phoenix</b>Raised from egg to elder, each with its own aura and breath, and flown in first person.</li>
           <li><b>A dynasty that lasts</b>Heirs, marriages, a scheming court, and a rival house racing you to the crown.</li>
-          <li><b>War with a plan</b>Three-lane battles with troop types for every people, allies who send their banners when you are attacked, and dragons you can lend to your vassals.</li>
-          <li><b>A story in three acts</b>A story mode with cutscenes that follows your climb from Baron to Emperor.</li>
+          <li><b>War with a plan</b>Three-lane battles with troop types for every people, and allies who send their banners.</li>
+          <li><b>A world to climb</b>Six realms, eighty seats of power and a story mode in three acts.</li>
         </ul>
-        <div class="shots">
-          <img src="assets/ashen-fly.webp" alt="Flying an elder dragon in first person in Ashen Dynasty, breathing fire over the realm" width="1280" height="720" loading="lazy">
-          <img src="assets/ashen-war.webp" alt="A dragon breathing fire on the enemy host in one of Ashen Dynasty's three-lane wars" width="1280" height="720" loading="lazy">
+      </article>
+
+      <article class="dark" id="inexo">
+        <div class="shot"><img src="assets/darkness-worlds.webp" alt="Inexo, a horned shadow creature with glowing eyes, on top of a small round world covered in tiny lit buildings, under its own sun" width="1280" height="600" loading="lazy"></div>
+        <div>
+          <span class="status"><i></i>In closed testing on Google Play</span>
+          <div class="gtitle"><img src="assets/darkness-icon.webp" alt="" width="64" height="64"><h3>Inexo</h3></div>
+          <p class="sub">The Darkness Has a Job, a stealth puzzle for Android</p>
+          <p>The building never turns its lights off, and you are the shadow that has to get out anyway. Drag lamps along their rails, push crates into the beams and slip past patrolling robots. The light is the danger.</p>
+          <p>Fifteen creatures to unlock, black holes that drop you onto little worlds with their own gravity, and a home for your shadow between levels. Fully offline, with no ads.</p>
+          <p class="with"><b>Built with</b>Godot 4, GDScript, real-time light and shadow, Play Games saves</p>
+          <div class="go">
+            <a class="btn dark-link" href="https://youtu.be/ZRpSYx-8QNA" target="_blank" rel="noopener">Watch the trailer</a>
+            <a style="color:#E9DDA6" href="https://fenraven.github.io/games/inexo/">More about the game</a>
+          </div>
         </div>
       </article>
 
-      <article class="dark">
-        <div>
-          <span class="status"><i></i>In closed testing on Google Play · first hour free to try</span>
-          <div class="gtitle"><img src="assets/darkness-icon.webp" alt="" width="64" height="64"><h3>Inexo</h3></div>
-          <p class="sub">The Darkness Has a Job: a moody, side-on stealth puzzle game for Android where light is the danger</p>
-          <p>The building never turns its lights off, and you are Inexo, the shadow that has to get out anyway. Drag lamps along their rails, push crates into the beams, pull levers and slip past patrolling robots. The light is the danger.</p>
-          <ul class="chips" aria-label="Built with">
-            <li>Godot 4</li><li>GDScript</li><li>Android</li><li>Play Games saves</li><li>Real-time light and shadow</li>
-          </ul>
-          <a class="btn dark-link" href="https://fenraven.github.io/games/inexo/">See the game on Fenraven Studio</a>
-          <a class="btn dark-link" href="https://youtu.be/ZRpSYx-8QNA">Watch the trailer</a>
-        </div>
-        <div>
-          <div class="shot"><img src="assets/darkness-worlds.webp" alt="Inexo, a horned shadow creature with glowing eyes, on top of a small round world covered in tiny lit buildings, under its own sun" width="1280" height="600" loading="lazy"></div>
-          <ul class="feats" aria-label="What is in the game">
-            <li><b>Chapter after chapter of hand-built levels</b>From empty offices to a flooded basement, a jungle greenhouse, an underwater floor and the rooftop.</li>
-            <li><b>Black holes to the Underside</b>Walk round little worlds with their own gravity, get flung out of white holes, then fly home through a wormhole that shows the room you left.</li>
-            <li><b>A home in the dark</b>The creature lives on the home screen between levels, with eight rooms to unlock.</li>
-            <li><b>Fifteen shadows to unlock</b>Earned with stars, level completions and hidden candles.</li>
-            <li><b>A daily challenge</b>One level against the clock, with streaks and daily gifts. Fully offline, with no ads.</li>
-          </ul>
+      <article class="gift" id="dhrubotara">
+        <img src="assets/dhrubotara.webp" alt="A tiger pedalling a painted rickshaw down a city street at night, under a birthday banner" width="960" height="691" loading="lazy">
+        <div class="in">
+          <h3>Dhrubotara</h3>
+          <p class="sub">Gifts that open from a link</p>
+          <p>Write a happy birthday, a thank you or a sorry, and send it as a link. On their phone a tiger pedals it over by rickshaw, a short film plays, and their name lights up the sky. In Bangla and English, with payment by bKash.</p>
+          <p class="with"><b>Built with</b>JavaScript, Canvas, Cloudflare</p>
+          <div class="go"><a class="btn gift-link" href="https://dhrubotara.pages.dev/" target="_blank" rel="noopener">Open Dhrubotara</a></div>
         </div>
       </article>
 
       <div class="pair">
         <article class="proj">
-          <div class="icon logo"><img src="assets/fenraven-emblem.webp" alt="" width="48" height="48"></div>
+          <div class="icon logo"><img src="assets/fenraven-emblem.webp" alt="" width="48" height="48" loading="lazy"></div>
           <h3>Fenraven Studio</h3>
           <p class="what">My independent game studio</p>
-          <p>I founded the studio in 2026 and run everything: the Google Play developer account, store listings, privacy policies and the studio website, where the games' own dragon and shadow animations play in the browser.</p>
-          <ul class="chips" aria-label="Built with">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas</li><li>GitHub Pages</li><li>Google Analytics</li>
-          </ul>
-          <p class="foot"><a href="https://fenraven.github.io">Visit fenraven.github.io</a></p>
+          <p>I founded the studio in 2026 and run everything: the Google Play developer account, store listings, privacy policies and the studio website, where the game's own dragons fly in the browser.</p>
+          <p class="with"><b>Built with</b>HTML, CSS, JavaScript, Canvas</p>
+          <p class="go"><a href="https://fenraven.github.io/">Visit the studio</a></p>
         </article>
 
         <article class="proj">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#5CB8AE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg></div>
           <h3>RAG Study Helper</h3>
           <p class="what">Ask questions about your own notes</p>
-          <p>Upload PDF books and notes, then chat with them or generate quizzes. Answers come only from your material and cite page numbers.</p>
-          <ul class="chips" aria-label="Built with">
-            <li>Python</li><li>Streamlit</li><li>ChromaDB</li><li>Sentence Transformers</li><li>Groq</li>
-          </ul>
-          <p class="foot">Team project for CSE299. <a href="https://github.com/ImrulKayes63/rag-study-helper">View the code</a></p>
+          <p>Upload PDF books and notes, then chat with them or generate quizzes. Answers come only from your material and cite page numbers. A team project for CSE299.</p>
+          <p class="with"><b>Built with</b>Python, Streamlit, ChromaDB, Sentence Transformers, Groq</p>
+          <p class="go"><a href="https://github.com/ImrulKayes63/rag-study-helper">View the code</a></p>
         </article>
 
         <article class="proj">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B7C3FF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
           <h3>SoldNSU</h3>
           <p class="what">A marketplace for NSU students</p>
-          <p>Students sell books, lab kits and electronics to each other and chat with buyers, while admins approve listings. The database uses views, triggers and stored procedures.</p>
-          <ul class="chips" aria-label="Built with">
-            <li>Flask</li><li>MySQL</li><li>SQL</li><li>Jinja</li>
-          </ul>
-          <p class="foot">Team project for CSE311. <a href="https://github.com/RifatHossainKhan/soldNSU">View the code</a></p>
+          <p>Students sell books, lab kits and electronics to each other and chat with buyers, while admins approve listings. The database uses views, triggers and stored procedures. A team project for CSE311.</p>
+          <p class="with"><b>Built with</b>Flask, MySQL, Jinja</p>
+          <p class="go"><a href="/soldnsu/">Try the demo</a><a href="https://github.com/RifatHossainKhan/soldNSU">View the code</a></p>
         </article>
       </div>
     </div>
@@ -326,23 +376,11 @@
   <section id="skills">
     <div class="wrap">
       <div class="head"><h2>Skills</h2></div>
-      <div class="skills">
-        <div class="skill" style="--c:var(--gold)">
-          <h3>Game development</h3>
-          <p>Building and shipping Android games, from gameplay to in-app purchases.</p>
-          <ul class="chips"><li>Godot 4</li><li>GDScript</li><li>Android</li><li>Play Console</li><li>Play Billing</li><li>AdMob</li><li>Play Games</li></ul>
-        </div>
-        <div class="skill" style="--c:var(--thread)">
-          <h3>Python and AI</h3>
-          <p>Web apps and tools that use language models on your own documents.</p>
-          <ul class="chips"><li>Python</li><li>Flask</li><li>Streamlit</li><li>RAG</li><li>ChromaDB</li></ul>
-        </div>
-        <div class="skill" style="--c:#B7C3FF">
-          <h3>Databases and the web</h3>
-          <p>Designing schemas that keep data correct, and the pages built on them.</p>
-          <ul class="chips"><li>MySQL</li><li>SQL</li><li>Normalization</li><li>HTML and CSS</li><li>JavaScript</li><li>GitHub Pages</li><li>Git</li></ul>
-        </div>
-      </div>
+      <dl class="skills">
+        <div><dt>Game development</dt><dd><b>Godot 4, GDScript, Android, Play Console, Play Billing, AdMob, Play Games</b>Building and shipping Android games, from gameplay to in-app purchases.</dd></div>
+        <div><dt>Python and AI</dt><dd><b>Python, Flask, Streamlit, RAG, ChromaDB</b>Web apps and tools that use language models on your own documents.</dd></div>
+        <div><dt>Databases and the web</dt><dd><b>MySQL, SQL, normalization, HTML and CSS, JavaScript, Cloudflare, Git</b>Designing schemas that keep data correct, and the pages built on them.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -351,11 +389,11 @@
       <div class="contact">
         <div>
           <h2>Let's work together</h2>
-          <p>Working on a team project, a game, or something that needs a database? I am happy to talk. For anything about my games, write to <span class="mail">fenravenstudio@gmail.com</span>.</p>
+          <p>Working on a team project, a game, or something that needs a database? I am happy to talk. For anything about my games, write to <a href="mailto:fenravenstudio@gmail.com">fenravenstudio@gmail.com</a>.</p>
         </div>
         <div class="actions">
           <a class="btn primary" href="https://github.com/ImrulKayes63">Find me on GitHub</a>
-          <a class="btn" href="https://fenraven.github.io">Fenraven Studio</a>
+          <a class="btn" href="mailto:fenravenstudio@gmail.com">Email the studio</a>
         </div>
       </div>
     </div>
@@ -365,39 +403,59 @@
 <footer><div class="wrap">© 2026 H M Imrul Kayes Emon</div></footer>
 
 <script>
-/* A few slow embers drifting up behind the hero. Paused off screen; off for reduced motion. */
+/* The hero sky: an elder dragon from Ashen Dynasty passes behind the portrait now and then and leaves embers
+   that drift up. Runs only while the hero is on screen; off for reduced motion and data saver. */
 (() => {
-  const c = document.getElementById('embers');
+  const c = document.getElementById('sky');
   if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const x = c.getContext('2d');
-  let w, h, parts = [], visible = true;
-  const spawn = (anywhere) => ({
-    x: Math.random() * w, y: anywhere ? Math.random() * h : h + 8,
-    r: Math.random() * 1.6 + .5, vy: Math.random() * .35 + .15,
-    sway: Math.random() * 6.28, a: Math.random() * .45 + .2
-  });
-  const resize = () => {
+  const x = c.getContext('2d'), FW = 230, FH = 216, FRAMES = 20, COLS = 8, FPS = 7.14;
+  let w, h, small, embers = [], raf = 0, last = 0, clock = 0, flight = null, first = true, next = .8;
+  const sheet = new Image();
+  const ember = (px, py, life) => ({ x: px, y: py, r: Math.random() * 1.6 + .6, v: Math.random() * 16 + 9, s: Math.random() * 6.28, a: Math.random() * .45 + .3, t: 0, life });
+  const size = () => {
     const d = Math.min(devicePixelRatio || 1, 2);
-    w = c.clientWidth; h = c.clientHeight;
+    w = c.clientWidth; h = c.clientHeight; small = w < 880;
     c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
-    parts = Array.from({length: Math.round(Math.min(40, w / 30))}, () => spawn(true));
+    if (!embers.length) for (let i = 0; i < Math.min(26, w / 40); i++) embers.push(ember(Math.random() * w, Math.random() * h, 14 + Math.random() * 14));
   };
-  const tick = (t) => {
-    if (visible) {
-      x.clearRect(0, 0, w, h);
-      for (const p of parts) {
-        p.y -= p.vy; p.x += Math.sin(t / 1800 + p.sway) * .25;
-        const a = p.a * Math.max(0, Math.min(1, p.y / h));
-        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7);
-        x.fillStyle = `rgba(226,180,86,${a})`; x.shadowColor = `rgba(226,180,86,${a})`; x.shadowBlur = 10;
-        x.fill();
-        if (p.y < -8) Object.assign(p, spawn(false));
-      }
+  const tick = (ms) => {
+    const dt = Math.min(.05, (ms - last) / 1000); last = ms; clock += dt;
+    x.clearRect(0, 0, w, h);
+    if (!flight && clock > next && sheet.complete && sheet.naturalWidth) flight = { t: 0, out: first || Math.random() < .5 };
+    if (flight) {
+      first = false;
+      /* wide screens: out of the distance beside the name, growing, and away behind the portrait (or the same way back).
+         phones: along the foot of the hero, under the buttons. Never across the text. */
+      const f = flight; f.t += dt;
+      const u = f.t / (small ? 6 : 8), q = f.out ? u : 1 - u, dir = f.out ? 1 : -1;
+      const z = small ? 135 : 60 + 210 * Math.min(1, q * 1.5), fh = z * FH / FW;
+      const px = small ? -z + q * (w + z * 2) : w * (.52 + q * .62);
+      const py = small ? h - 68 + Math.sin(u * 6) * 6 : h * (.12 + q * .17) + Math.sin(u * 6) * 10;
+      const k = Math.floor(clock * FPS) % FRAMES;
+      x.save(); x.globalAlpha = small ? 1 : Math.min(1, q * 6); x.translate(px, py); x.scale(dir, 1); x.rotate(Math.sin(u * 5 + 1) * .05 + (small ? 0 : dir * .06));
+      x.drawImage(sheet, (k % COLS) * FW, Math.floor(k / COLS) * FH, FW, FH, -z / 2, -fh / 2, z, fh);
+      x.restore();
+      if (Math.random() < dt * 16) embers.push(ember(px - dir * z * (.1 + Math.random() * .3), py + z * (.04 + Math.random() * .12), 4 + Math.random() * 5));
+      if (u >= 1) { flight = null; next = clock + 7 + Math.random() * 8; }
     }
-    requestAnimationFrame(tick);
+    x.fillStyle = '#E2B456';
+    for (let i = embers.length - 1; i >= 0; i--) {
+      const p = embers[i]; p.t += dt; p.y -= p.v * dt; p.x += Math.sin(clock * .6 + p.s) * 9 * dt;
+      if (p.t > p.life || p.y < -8) {
+        if (embers.length > Math.min(26, w / 40)) embers.splice(i, 1); else embers[i] = ember(Math.random() * w, h + 6, 14 + Math.random() * 14);
+        continue;
+      }
+      const fade = Math.min(1, p.t * 2, (p.life - p.t) / 2) * p.a;
+      x.globalAlpha = fade * .22; x.beginPath(); x.arc(p.x, p.y, p.r * 3.2, 0, 7); x.fill();
+      x.globalAlpha = fade; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+    raf = requestAnimationFrame(tick);
   };
-  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(c);
-  addEventListener('resize', resize); resize(); requestAnimationFrame(tick);
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(tick); } }).observe(c);
+  const saver = navigator.connection && navigator.connection.saveData;
+  if (!saver) addEventListener('load', () => { sheet.src = 'assets/dragon.webp'; }, { once: true });
 })();
 </script>
 </body>

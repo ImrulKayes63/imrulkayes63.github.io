@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://imrulkayes63.github.io/sitemap.xml
